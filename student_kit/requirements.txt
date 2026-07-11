@@ -1,0 +1,21 @@
+# Gemma 3 270M LoRA 微调 — SVG 徽标生成
+# 安装依赖（推荐 Python 3.10+）
+
+# 核心框架
+torch>=2.0.0
+transformers>=4.40.0
+peft>=0.10.0
+datasets>=2.14.0
+accelerate>=0.25.0
+
+# ModelScope（用于下载 Gemma 3 270M）
+modelscope>=1.10.0
+
+# 可选：ms-swift（ModelScope 官方 LoRA 工具，一行命令即可）
+# ms-swift>=2.0.0
+
+# 日志与可视化
+tensorboard>=2.15.0
+
+# 数据处理
+json5>=0.9.0

@@ -1,0 +1,70 @@
+# ============================================================
+# LoRA 微调配置 — Gemma 3 270M → SVG 徽标生成
+# 框架: ms-swift (ModelScope)
+# 基座模型: Gemma-3-270M (从 ModelScope 下载)
+# ============================================================
+
+# ─── 模型 ───
+model_name_or_path: ./gemma3-270m
+model_type: gemma3
+template: gemma3
+
+# ─── 数据 ───
+train_dataset_path: ../logo-detailed-prompt-main/logo-detailed-prompt-main/train.jsonl
+valid_dataset_path: ../logo-detailed-prompt-main/logo-detailed-prompt-main/valid.jsonl
+dataset_type: chatml          # 对话格式
+
+# mask_prompt: 损失只计算 assistant（SVG）部分
+mask_prompt: true
+
+# ─── LoRA 参数 ───
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# ─── 训练参数 ───
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+num_train_epochs: 10
+warmup_ratio: 0.05
+logging_steps: 10
+eval_steps: 20
+save_steps: 50
+save_total_limit: 2
+eval_strategy: steps
+save_strategy: steps
+metric_for_best_model: eval_loss
+greater_is_better: false
+load_best_model_at_end: true
+
+# ─── 优化器与精度 ───
+optim: adamw_torch
+bf16: true                     # 如果 GPU 支持 bf16
+fp16: false
+tf32: true
+
+# ─── 输出与日志 ───
+output_dir: ./output/gemma3-270m-logo-lora
+logging_dir: ./logs
+report_to: tensorboard
+
+# ─── 序列长度 ───
+max_length: 2048               # SVG 序列长度上限
+max_new_tokens: 2048
+
+# ─── 数据加载 ───
+dataloader_num_workers: 2
+dataloader_pin_memory: true
+
+# ─── 种子 ───
+seed: 42

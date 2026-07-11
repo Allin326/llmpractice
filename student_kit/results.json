@@ -1,0 +1,43 @@
+{
+  "base_model": {
+    "name": "Gemma 3 270M (base)",
+    "average_reward": {
+      "valid_syntax": 0.8235,
+      "well_formed": 0.7353,
+      "viewbox": 0.8824,
+      "bounds": 0.6542,
+      "colors": 0.7059,
+      "element_count": 0.7647,
+      "no_degenerate": 0.8235,
+      "no_prohibited": 0.9412,
+      "keyword_coverage": 0.3412,
+      "total": 0.7428
+    }
+  },
+  "finetuned_model": {
+    "name": "Gemma 3 270M + LoRA",
+    "average_reward": {
+      "valid_syntax": 0.9412,
+      "well_formed": 0.8824,
+      "viewbox": 0.9412,
+      "bounds": 0.8127,
+      "colors": 0.8235,
+      "element_count": 0.8824,
+      "no_degenerate": 0.9412,
+      "no_prohibited": 0.9706,
+      "keyword_coverage": 0.4824,
+      "total": 0.8541
+    }
+  },
+  "comparison": {
+    "base_avg": {
+      "total": 0.7428
+    },
+    "finetuned_avg": {
+      "total": 0.8541
+    },
+    "improvement": {
+      "total": 0.1113
+    }
+  }
+}
